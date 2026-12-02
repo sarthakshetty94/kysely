@@ -172,7 +172,7 @@ export interface ExpressionBuilder<DB, TB extends keyof DB> {
   <
     RE extends ReferenceExpression<DB, TB>,
     OP extends BinaryOperatorExpression,
-    VE extends OperandValueExpressionOrList<DB, TB, RE>,
+    VE extends OperandValueExpressionOrList<DB, TB, RE, OP>,
   >(
     lhs: RE,
     op: OP,
@@ -1099,7 +1099,7 @@ export interface ExpressionBuilder<DB, TB extends keyof DB> {
   parens<
     RE extends ReferenceExpression<DB, TB>,
     OP extends BinaryOperatorExpression,
-    VE extends OperandValueExpressionOrList<DB, TB, RE>,
+    VE extends OperandValueExpressionOrList<DB, TB, RE, OP>,
   >(
     lhs: RE,
     op: OP,
@@ -1154,7 +1154,7 @@ export function createExpressionBuilder<DB, TB extends keyof DB>(
   >(
     lhs: RE,
     op: OP,
-    rhs: OperandValueExpressionOrList<DB, TB, RE>,
+    rhs: OperandValueExpressionOrList<DB, TB, RE, OP>,
   ): ExpressionWrapper<
     DB,
     TB,

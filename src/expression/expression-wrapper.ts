@@ -135,10 +135,11 @@ export class ExpressionWrapper<
    */
   or<
     RE extends ReferenceExpression<DB, TB>,
-    VE extends OperandValueExpressionOrList<DB, TB, RE>,
+    OP extends ComparisonOperatorExpression,
+    VE extends OperandValueExpressionOrList<DB, TB, RE, OP>,
   >(
     lhs: RE,
-    op: ComparisonOperatorExpression,
+    op: OP,
     rhs: VE,
   ): T extends SqlBool
     ? OrWrapper<DB, TB, SqlBool>
@@ -220,10 +221,11 @@ export class ExpressionWrapper<
    */
   and<
     RE extends ReferenceExpression<DB, TB>,
-    VE extends OperandValueExpressionOrList<DB, TB, RE>,
+    OP extends ComparisonOperatorExpression,
+    VE extends OperandValueExpressionOrList<DB, TB, RE, OP>,
   >(
     lhs: RE,
-    op: ComparisonOperatorExpression,
+    op: OP,
     rhs: VE,
   ): T extends SqlBool
     ? AndWrapper<DB, TB, SqlBool>
@@ -359,8 +361,9 @@ export class OrWrapper<
    */
   or<
     RE extends ReferenceExpression<DB, TB>,
-    VE extends OperandValueExpressionOrList<DB, TB, RE>,
-  >(lhs: RE, op: ComparisonOperatorExpression, rhs: VE): OrWrapper<DB, TB, T>
+    OP extends ComparisonOperatorExpression,
+    VE extends OperandValueExpressionOrList<DB, TB, RE, OP>,
+  >(lhs: RE, op: OP, rhs: VE): OrWrapper<DB, TB, T>
 
   or<E extends OperandExpression<SqlBool>>(expression: E): OrWrapper<DB, TB, T>
 
@@ -443,8 +446,9 @@ export class AndWrapper<
    */
   and<
     RE extends ReferenceExpression<DB, TB>,
-    VE extends OperandValueExpressionOrList<DB, TB, RE>,
-  >(lhs: RE, op: ComparisonOperatorExpression, rhs: VE): AndWrapper<DB, TB, T>
+    OP extends ComparisonOperatorExpression,
+    VE extends OperandValueExpressionOrList<DB, TB, RE, OP>,
+  >(lhs: RE, op: OP, rhs: VE): AndWrapper<DB, TB, T>
 
   and<E extends OperandExpression<SqlBool>>(
     expression: E,

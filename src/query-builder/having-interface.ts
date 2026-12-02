@@ -11,10 +11,11 @@ export interface HavingInterface<DB, TB extends keyof DB> {
    */
   having<
     RE extends ReferenceExpression<DB, TB>,
-    VE extends OperandValueExpressionOrList<DB, TB, RE>,
+    OP extends ComparisonOperatorExpression,
+    VE extends OperandValueExpressionOrList<DB, TB, RE, OP>,
   >(
     lhs: RE,
-    op: ComparisonOperatorExpression,
+    op: OP,
     rhs: VE,
   ): HavingInterface<DB, TB>
 

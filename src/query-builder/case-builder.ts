@@ -36,12 +36,13 @@ export class CaseBuilder<
 
   when<
     RE extends ReferenceExpression<DB, TB>,
-    VE extends OperandValueExpressionOrList<DB, TB, RE>,
+    OP extends ComparisonOperatorExpression,
+    VE extends OperandValueExpressionOrList<DB, TB, RE, OP>,
   >(
     lhs: unknown extends W
       ? RE
       : KyselyTypeError<'when(lhs, op, rhs) is not supported when using case(value)'>,
-    op: ComparisonOperatorExpression,
+    op: OP,
     rhs: VE,
   ): CaseThenBuilder<DB, TB, W, O>
 
@@ -164,12 +165,13 @@ export class CaseWhenBuilder<DB, TB extends keyof DB, W, O>
 
   when<
     RE extends ReferenceExpression<DB, TB>,
-    VE extends OperandValueExpressionOrList<DB, TB, RE>,
+    OP extends ComparisonOperatorExpression,
+    VE extends OperandValueExpressionOrList<DB, TB, RE, OP>,
   >(
     lhs: unknown extends W
       ? RE
       : KyselyTypeError<'when(lhs, op, rhs) is not supported when using case(value)'>,
-    op: ComparisonOperatorExpression,
+    op: OP,
     rhs: VE,
   ): CaseThenBuilder<DB, TB, W, O>
 
@@ -308,12 +310,13 @@ interface Whenable<DB, TB extends keyof DB, W, O> {
    */
   when<
     RE extends ReferenceExpression<DB, TB>,
-    VE extends OperandValueExpressionOrList<DB, TB, RE>,
+    OP extends ComparisonOperatorExpression,
+    VE extends OperandValueExpressionOrList<DB, TB, RE, OP>,
   >(
     lhs: unknown extends W
       ? RE
       : KyselyTypeError<'when(lhs, op, rhs) is not supported when using case(value)'>,
-    op: ComparisonOperatorExpression,
+    op: OP,
     rhs: VE,
   ): CaseThenBuilder<DB, TB, W, O>
 

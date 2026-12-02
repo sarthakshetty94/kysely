@@ -101,10 +101,11 @@ export interface SelectQueryBuilder<DB, TB extends keyof DB, O>
     Streamable<O> {
   where<
     RE extends ReferenceExpression<DB, TB>,
-    VE extends OperandValueExpressionOrList<DB, TB, RE>,
+    OP extends ComparisonOperatorExpression,
+    VE extends OperandValueExpressionOrList<DB, TB, RE, OP>,
   >(
     lhs: RE,
-    op: ComparisonOperatorExpression,
+    op: OP,
     rhs: VE,
   ): SelectQueryBuilder<DB, TB, O>
 
@@ -123,10 +124,11 @@ export interface SelectQueryBuilder<DB, TB extends keyof DB, O>
 
   having<
     RE extends ReferenceExpression<DB, TB>,
-    VE extends OperandValueExpressionOrList<DB, TB, RE>,
+    OP extends ComparisonOperatorExpression,
+    VE extends OperandValueExpressionOrList<DB, TB, RE, OP>,
   >(
     lhs: RE,
-    op: ComparisonOperatorExpression,
+    op: OP,
     rhs: VE,
   ): SelectQueryBuilder<DB, TB, O>
 

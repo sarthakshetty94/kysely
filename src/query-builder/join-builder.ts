@@ -28,10 +28,13 @@ export class JoinBuilder<
    *
    * See {@link WhereInterface.where} for documentation and examples.
    */
-  on<RE extends ReferenceExpression<DB, TB>>(
+  on<
+    RE extends ReferenceExpression<DB, TB>,
+    OP extends ComparisonOperatorExpression,
+  >(
     lhs: RE,
-    op: ComparisonOperatorExpression,
-    rhs: OperandValueExpressionOrList<DB, TB, RE>,
+    op: OP,
+    rhs: OperandValueExpressionOrList<DB, TB, RE, OP>,
   ): JoinBuilder<DB, TB>
 
   on<E extends ExpressionOrFactory<DB, TB, SqlBool>>(

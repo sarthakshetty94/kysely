@@ -450,10 +450,11 @@ export class WheneableMergeQueryBuilder<
    */
   whenMatchedAnd<
     RE extends ReferenceExpression<DB, TT | ST>,
-    VE extends OperandValueExpressionOrList<DB, TT | ST, RE>,
+    OP extends ComparisonOperatorExpression,
+    VE extends OperandValueExpressionOrList<DB, TT | ST, RE, OP>,
   >(
     lhs: RE,
-    op: ComparisonOperatorExpression,
+    op: OP,
     rhs: VE,
   ): MatchedThenableMergeQueryBuilder<DB, TT, ST, TT | ST, O>
 
@@ -567,10 +568,11 @@ export class WheneableMergeQueryBuilder<
    */
   whenNotMatchedAnd<
     RE extends ReferenceExpression<DB, ST>,
-    VE extends OperandValueExpressionOrList<DB, ST, RE>,
+    OP extends ComparisonOperatorExpression,
+    VE extends OperandValueExpressionOrList<DB, ST, RE, OP>,
   >(
     lhs: RE,
-    op: ComparisonOperatorExpression,
+    op: OP,
     rhs: VE,
   ): NotMatchedThenableMergeQueryBuilder<DB, TT, ST, O>
 
@@ -630,10 +632,11 @@ export class WheneableMergeQueryBuilder<
    */
   whenNotMatchedBySourceAnd<
     RE extends ReferenceExpression<DB, TT>,
-    VE extends OperandValueExpressionOrList<DB, TT, RE>,
+    OP extends ComparisonOperatorExpression,
+    VE extends OperandValueExpressionOrList<DB, TT, RE, OP>,
   >(
     lhs: RE,
-    op: ComparisonOperatorExpression,
+    op: OP,
     rhs: VE,
   ): MatchedThenableMergeQueryBuilder<DB, TT, ST, TT, O>
 

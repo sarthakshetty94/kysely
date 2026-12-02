@@ -104,12 +104,9 @@ export class OnConflictBuilder<
 
   where<
     RE extends ReferenceExpression<DB, TB>,
-    VE extends OperandValueExpressionOrList<DB, TB, RE>,
-  >(
-    lhs: RE,
-    op: ComparisonOperatorExpression,
-    rhs: VE,
-  ): OnConflictBuilder<DB, TB>
+    OP extends ComparisonOperatorExpression,
+    VE extends OperandValueExpressionOrList<DB, TB, RE, OP>,
+  >(lhs: RE, op: OP, rhs: VE): OnConflictBuilder<DB, TB>
 
   where<E extends ExpressionOrFactory<DB, TB, SqlBool>>(
     expression: E,
@@ -319,12 +316,9 @@ export class OnConflictUpdateBuilder<DB, TB extends keyof DB>
    */
   where<
     RE extends ReferenceExpression<DB, TB>,
-    VE extends OperandValueExpressionOrList<DB, TB, RE>,
-  >(
-    lhs: RE,
-    op: ComparisonOperatorExpression,
-    rhs: VE,
-  ): OnConflictUpdateBuilder<DB, TB>
+    OP extends ComparisonOperatorExpression,
+    VE extends OperandValueExpressionOrList<DB, TB, RE, OP>,
+  >(lhs: RE, op: OP, rhs: VE): OnConflictUpdateBuilder<DB, TB>
 
   where<E extends ExpressionOrFactory<DB, TB, SqlBool>>(
     expression: E,

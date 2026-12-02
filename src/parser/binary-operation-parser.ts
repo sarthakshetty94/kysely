@@ -31,7 +31,7 @@ import type { SelectType } from '../util/column-type.js'
 import { AndNode } from '../operation-node/and-node.js'
 import { ParensNode } from '../operation-node/parens-node.js'
 import { OrNode } from '../operation-node/or-node.js'
-import type { IsNever } from '../util/type-utils.js'
+import type { IsAny, IsNever } from '../util/type-utils.js'
 import type { KyselyTypeError } from '../util/type-error.js'
 
 export type OperandValueExpression<
@@ -44,11 +44,51 @@ export type OperandValueExpressionOrList<
   DB,
   TB extends keyof DB,
   RE,
+  OP = never,
 > = ValueExpressionOrList<
   DB,
   TB,
-  NoInfer<ExtractTypeFromReferenceExpression<DB, TB, RE>> | null
+  NoInfer<OperandValueType<DB, TB, RE, OP>> | null
 >
+
+/**
+ * Resolves the type of the right-hand side operand of a binary operation,
+ * based on the operator and the type of the left-hand side reference.
+ *
+ * For the JSON containment operators (`@>` and `<@`), the operand is a
+ * (deep) partial document of the JSON column's document type, and for the
+ * JSON key-existence operators (`?`, `?|` and `?&`) it is a key or a list
+ * of keys. For all other operators (or non-JSON columns) the operand type
+ * is the left-hand side type, as before.
+ */
+type OperandValueType<DB, TB extends keyof DB, RE, OP> = JSONOperatorOperand<
+  OP,
+  ExtractTypeFromReferenceExpression<DB, TB, RE>
+>
+
+type JSONOperatorOperand<OP, V> =
+  IsAny<V> extends true
+    ? V
+    : [OP] extends ['@>' | '<@']
+      ? [NonNullable<V>] extends [object]
+        ? DeepPartialJSONValue<V>
+        : V
+      : [OP] extends ['?' | '?|' | '?&']
+        ? [NonNullable<V>] extends [object]
+          ? string | string[]
+          : V
+        : V
+
+/**
+ * Makes all properties of a JSON document type optional, recursively.
+ * Arrays are mapped to arrays of deep partials of their item type.
+ */
+type DeepPartialJSONValue<T> =
+  T extends ReadonlyArray<infer U>
+    ? ReadonlyArray<DeepPartialJSONValue<U>>
+    : T extends object
+      ? { [K in keyof T]?: DeepPartialJSONValue<T[K]> }
+      : T
 
 export type OperatorExpression = Operator | Expression<unknown>
 export type BinaryOperatorExpression = BinaryOperator | Expression<unknown>

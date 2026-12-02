@@ -313,10 +313,11 @@ export interface WhereInterface<DB, TB extends keyof DB> {
    */
   where<
     RE extends ReferenceExpression<DB, TB>,
-    VE extends OperandValueExpressionOrList<DB, TB, RE>,
+    OP extends ComparisonOperatorExpression,
+    VE extends OperandValueExpressionOrList<DB, TB, RE, OP>,
   >(
     lhs: RE,
-    op: ComparisonOperatorExpression,
+    op: OP,
     rhs: VE,
   ): WhereInterface<DB, TB>
 

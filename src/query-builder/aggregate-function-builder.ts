@@ -290,12 +290,9 @@ export class AggregateFunctionBuilder<DB, TB extends keyof DB, O = unknown>
    */
   filterWhere<
     RE extends ReferenceExpression<DB, TB>,
-    VE extends OperandValueExpressionOrList<DB, TB, RE>,
-  >(
-    lhs: RE,
-    op: ComparisonOperatorExpression,
-    rhs: VE,
-  ): AggregateFunctionBuilder<DB, TB, O>
+    OP extends ComparisonOperatorExpression,
+    VE extends OperandValueExpressionOrList<DB, TB, RE, OP>,
+  >(lhs: RE, op: OP, rhs: VE): AggregateFunctionBuilder<DB, TB, O>
 
   filterWhere<E extends ExpressionOrFactory<DB, TB, SqlBool>>(
     expression: E,

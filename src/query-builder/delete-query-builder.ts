@@ -103,12 +103,9 @@ export class DeleteQueryBuilder<DB, TB extends keyof DB, O>
 
   where<
     RE extends ReferenceExpression<DB, TB>,
-    VE extends OperandValueExpressionOrList<DB, TB, RE>,
-  >(
-    lhs: RE,
-    op: ComparisonOperatorExpression,
-    rhs: VE,
-  ): DeleteQueryBuilder<DB, TB, O>
+    OP extends ComparisonOperatorExpression,
+    VE extends OperandValueExpressionOrList<DB, TB, RE, OP>,
+  >(lhs: RE, op: OP, rhs: VE): DeleteQueryBuilder<DB, TB, O>
 
   where<E extends ExpressionOrFactory<DB, TB, SqlBool>>(
     expression: E,
